@@ -81,12 +81,13 @@ export const CORPUS: CorpusEntry[] = [
     what: 'Qiu et al., "Chinese Grammatical Error Correction: A Survey" — the corpus\'s CJK fixture, a 110-page/1.7MB Chinese-language paper. Its point: openDocument() (the text path\'s pdfjs seam) opens PDFs with no cMaps wired in at all, yet CJK glyphs still decode to real codepoints rather than falling back to replacement chars; this pins that. Text path only (the OCR engine is English-only) and fast (well under 1s), so no OCR assertions are attached.',
   },
   {
-    name: 'gao-24-107307.pdf',
-    url: 'https://www.gao.gov/assets/gao-24-107307.pdf',
-    sha256: '419f15b5925befbec02b5493434e83dfa99dbb7dc16c1455ef4f021e66a3877c',
-    bytes: 319147,
-    license: 'U.S. Government work, public domain — GAO\'s copyright policy (gao.gov/copyright) states GAO\'s products "are not protected by copyright law in the United States and may be copied and distributed in their entirety without permission from GAO."',
-    what: "A 13-page GAO letter report to Congress — the corpus's list fixture: several multi-line bulleted findings whose wrapped continuation lines must reconstruct back onto one bullet rather than reading as their own paragraphs. Text path; the markdown's bullets carry full multi-line sentences, confirming the reconstruction holds.",
+    name: 'usgs-fs20203018.pdf',
+    url: 'https://pubs.usgs.gov/fs/2020/3018/fs20203018.pdf',
+    sha256: 'b28c568e0c81484dcb6284e39f605a3adede73dfa504d4517b5264918fc131ef',
+    bytes: 1450244,
+    // Replaces gao-24-107307.pdf: gao.gov answers 403 and the Internet Archive 429 to scripted downloads (2026-12-28).
+    license: "U.S. Government work, public domain — same USGS copyright policy the usgs-fs20183035.pdf entry above cites; this fact sheet's landing page (pubs.usgs.gov/publication/fs20203018) attributes authorship to USGS scientists (Reiner, Elliott, Earp, Belcher) with no third-party-copyrighted content noted.",
+    what: 'USGS Fact Sheet 2020-3018, "Hydrologic Monitoring Networks in the Death Valley Regional Flow System, Nye County, Nevada and Inyo County, California" — a 4-page born-digital fact sheet and the corpus\'s list fixture: bulleted lists (14 items measured) whose wrapped continuation lines must reconstruct back onto one bullet rather than reading as their own paragraphs. Text path.',
   },
   {
     name: 'usgs-tm9a0.pdf',

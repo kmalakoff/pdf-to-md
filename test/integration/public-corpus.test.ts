@@ -147,13 +147,13 @@ describe('public corpus (Phase T): real documents, fetched + checksum-verified o
     assert.ok(!md.includes('�'), 'expected no U+FFFD replacement chars in the markdown — a real cMap-less decode failure would introduce them');
   });
 
-  it('gao-24-107307.pdf: multi-line bulleted findings reconstruct as list items', async () => {
-    const file = await corpusPath('gao-24-107307.pdf');
+  it('usgs-fs20203018.pdf: multi-line bulleted findings reconstruct as list items', async () => {
+    const file = await corpusPath('usgs-fs20203018.pdf');
 
     const report = expectReport(run([file, '--stdout', '--json']));
     assert.equal(report.path, 'text');
-    assert.equal(report.pages, 13, `expected 13 pages, got ${report.pages}`);
-    assert.ok((report.listItems ?? 0) > 0, `expected listItems > 0 (measured 12), got ${report.listItems}`);
+    assert.equal(report.pages, 4, `expected 4 pages, got ${report.pages}`);
+    assert.ok((report.listItems ?? 0) > 0, `expected listItems > 0 (measured 14), got ${report.listItems}`);
   });
 
   it('usgs-tm9a0.pdf: title/subtitle/chapter/section stack exercises 5 distinct heading sizes', async () => {
